@@ -1,4 +1,4 @@
 out/
 out2/
-out3/
-__pycache__/
+node_modules/
+*.log

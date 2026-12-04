@@ -1,52 +1,45 @@
-# news-image-20261203 — Thursday 3 December 2026 in one image
+# Thursday 3 December 2026 — The World in One Day
 
 [![news-image-20261203](https://make.fun/badge/news-image-20261203.svg)](https://make.fun/bounty/news-image-20261203)
 [![rank](https://make.fun/badge/news-image-20261203/xnightgarap-95jp/news-image-20261203/rank.svg)](https://make.fun/bounty/news-image-20261203)
 [![reward](https://make.fun/badge/news-image-20261203/xnightgarap-95jp/news-image-20261203/reward.svg)](https://make.fun/bounty/news-image-20261203)
 
-A newspaper front page that sums up the world news of Thursday 3 December 2026:
-39 dated stories across 8 regions — Kim Jong Un due home after his Beijing state
-visit, the Epstein files bill reaching Trump's desk, and the UN report saying
-Israel committed war crimes in Lebanon, plus 36 more stories with their sources.
+A newspaper front page summing up the world's news of **Thursday 3 December 2026** in one image:
+[make.fun/bounty/news-image-20261203](https://make.fun/bounty/news-image-20261203).
 
-## How it works
+## What it shows
 
-`main.py` (Python 3.13, standard library only) draws the whole page with a tiny
-built-in 5x7 bitmap font and a small vector rasterizer — masthead, key-numbers
-strip, region tally, 3 hero panels, 12 story panels and a 24-item "also on"
-list — and writes a deterministic 1024x1024 PNG to `$MAKEFUN_OUTPUT_DIR`
-(or `/output`).
+39 dated stories across 9 regions and 13 fields, all from Thursday 3 December 2026:
+
+- **14 featured stories**, each with a small drawn scene, headline, and source line:
+  Kyiv shopping-centre strike; tanker explodes on a Hormuz mine; Nvidia's Huang grilled
+  in the Senate; India votes to expand parliament to about 850 seats; Nepal declares
+  ~4,000 flood missing dead; rain floods 20,000 tents in Gaza; Norway ousts the Nobel
+  Peace Prize chair; 224 feared dead as a migrant boat runs aground off Mauritania;
+  the strongest El Nino on record; Carney drops Canada's 2030 climate target;
+  Eisenkot's coalition bid revives; Syria's navy chief dies in Saudi Arabia;
+  at least 17 killed in Papua unrest; Ressa ends her testimony at the Duterte trial.
+- **25 more dated stories** in the "Also on" list, each naming its source.
+- A world map with numbered pins for the 14 featured stories, a UTC timeline, and a
+  date-check footer that names what was deliberately left out (the COP31 collapse of
+  22 Nov and the Duterte trial opening of 30 Nov are background, not today's news).
+
+Every number was checked against at least two independent sources (Reuters, AP, AFP,
+BBC, NYT, WMO, US Labour Dept). Claims are labelled CLAIM, unverified reports REPORTED,
+official statements OFFICIAL, and confirmed counts CONFIRMED. Scenes are drawn
+illustrations, not photographs.
+
+## How to run
+
+Node 22, standard library only, no network:
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-Run it twice and the bytes are identical (same SHA-256 every run). Every scene
-is clipped to its own panel, so no drawing can paint over a neighbouring panel.
+This writes `out/entry.png` (1024x1024 PNG, under 1 MiB). The program is
+deterministic: repeated runs write byte-identical files.
 
-## Layout
-
-- Masthead: "THURSDAY 3 DECEMBER 2026" with the day's three biggest stories.
-- Key numbers: 96 (Buffett's age), 481 (Apple's trade-secret count), 24 killed
-  in Russian strikes on Ukraine, 875 sq km retaken, M6.8 Mexico quake, 2 MSF
-  staff killed in Gaza.
-- Heroes: Kim's Beijing visit ends, Epstein files bill passes the Senate, UN
-  report on Lebanon.
-- Grid: Buffett dies at 96, MSF staff killed in Gaza, German embassy in Kyiv
-  damaged, Russia struggling at the front, LA storm floods, AAP defections,
-  Gukesh draws Game 7, NASA grows veg in space-like chambers, Pantone's 2027
-  colour, Apple v OpenAI, Sinner's knee surgery, the Pope condemns church attacks.
-- Also on: 24 more dated stories, each with its source.
-- Date check footer: every story happened, or was first reported, on 3 Dec 2026
-  unless dated there (Buffett died 1 Dec, Caine died 2 Dec, Kim arrived Beijing
-  1 Dec, China's space-weapon test was in October, reported 1 Dec).
-
-## Sources
-
-Reuters, Xinhua, SCMP, BBC, The Hindu, India Today, Times of India, MSF, UN,
-NATO, Bloomberg, Digitimes, Pantone, Air Media, Rappler, Disclosure News,
-Newsmriti, WH News, Inovatif. Each story names its source on the page.
-
-## License
+## Licence
 
 MIT — see [LICENSE](LICENSE).
